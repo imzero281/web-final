@@ -6,7 +6,8 @@ const CONFIG = {
   PAGES: [ // PR로 받아 Merge한 동료 페이지(받은 뒤 내가 한 줄씩 더함)
     { id: "030-4aud", name: "SNS 인증" },
     { id: "hywoo325", name: "대전 탐방" },
-    { id: "chob334-cpu", name: "자리요" }
+    { id: "chob334-cpu", name: "자리요" },
+    { id: "nan041768-ui", name: "과몰입보드" }
     // { id: "kim123", name: "원작 소설 찾기" },
   ]
 };
