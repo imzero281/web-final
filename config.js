@@ -7,7 +7,8 @@ const CONFIG = {
     { id: "030-4aud", name: "SNS 인증" },
     { id: "hywoo325", name: "대전 탐방" },
     { id: "chob334-cpu", name: "자리요" },
-    { id: "nan041768-ui", name: "과몰입보드" }
+    { id: "nan041768-ui", name: "과몰입보드" },
+    { id: "sso1126", name: "ANIMOTION" }
     // { id: "kim123", name: "원작 소설 찾기" },
   ]
 };
