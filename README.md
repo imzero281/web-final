@@ -55,7 +55,7 @@
 | chob334-cpu | 자리요 | https://github.com/imzero281/web-final/pull/4 |
 | binbin-ai | 개봉일에 어떤 사건이? | https://github.com/imzero281/web-final/pull/9 |
 | nan041768-ui | 과몰입보드 | https://github.com/imzero281/web-final/pull/5 |
-| sso1126 | ChromaCel로 | https://github.com/imzero281/web-final/pull/8 |
+| sso1126 | ChromaCel | https://github.com/imzero281/web-final/pull/8 |
 
 ## 첫 사용자 의견과 고친 것
 - 받은 의견 3줄 : 없음
