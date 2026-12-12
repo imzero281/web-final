@@ -31,7 +31,7 @@
 | 4 상세 두 번째 호출(목록에 없던 정보 2개) | 완성 | 보드에서 카드 클릭하면 상세 페이지에 개봉일, 평점, 장르, 상영시간, 줄거리 출력 |
 | 5 찜과 찜 모두 지우기 | 완성 | ♥ 클릭하면 색이 바뀌고 찜 개수가 올라가고, 새로고침해도 유지됨. "찜 모두 지우기" 누르면 0편으로 바뀜|
 | 6 KOBIS 박스오피스 + TMDB 영화 포스터 매칭 | 완성 |  메뉴 박스오피스 누르면 어제 10편의 순위와 관객 수, 포스터(못 찾은 영화는 제목 첫 글자 대체 표시) 출력|
-| 플러스원 페이지(키가 필요한 API) | | |
+| 플러스원 페이지(키가 필요한 API) | 완성 | 기상청 단기예보로 오늘의 기온,강수확률,체감온도와 그에 맞는 아침/점심/저녁 옷차림 출력. 지역이나 체질을 바꾸면 결과가 바뀜|
 | 도전 과제(했다면 이름) | 없음 | |
 
 ## 주고받은 페이지
@@ -39,17 +39,31 @@
 
 | 받아 간 사람 아이디 | PR 링크 |
 |---|---|
-| | |
+| sso1126 | https://github.com/sso1126/web-final/pull/5 |
+| chob334-cpu | https://github.com/chob334-cpu/web-final/pull/4 |
+| nan041768-ui | https://github.com/nan041768-ui/web-final/pull/4 |
+| hywoo325 | https://github.com/hywoo325/web-final/pull/2 |
+| 030-4aud | https://github.com/030-4aud/web-final/pull/1 |
+| bowmouse | https://github.com/bowmouse/web-final/pull/2 |
 
 받은 PR(인바운드: 내 사이트 메뉴에 단 동료 페이지)
 
 | 보낸 사람 아이디 | 페이지 이름 | PR 링크 |
 |---|---|---|
-| | | |
+| 030-4aud | SNS 인증 | https://github.com/imzero281/web-final/pull/3 |
+| hywoo325 | 대전 탐방 | https://github.com/imzero281/web-final/pull/2 |
+| chob334-cpu | 자리요 | https://github.com/imzero281/web-final/pull/4 |
+| binbin-ai | 개봉일에 어떤 사건이? | https://github.com/imzero281/web-final/pull/9 |
+| nan041768-ui | 과몰입보드 | https://github.com/imzero281/web-final/pull/5 |
+| sso1126 | ChromaCel로 | https://github.com/imzero281/web-final/pull/8 |
 
 ## 첫 사용자 의견과 고친 것
-- 받은 의견 3줄 :
-- 고친 것 1개 :
+- 받은 의견 3줄 : 없음
+- 고친 것 1개 : 없음
 
 ## 생성형 AI 사용 내역 (없으면 "없음")
-- 날짜, 질문 요지, 답변 요약, 채택 여부, 관련 파일 : 12/30, 스타터 파일을 복사해 넣었는데 커밋이 안되는 문제에 대해 질문, 채택, web-final-starter
+- 날짜, 질문 요지, 답변 요약, 채택 여부, 관련 파일
+- 11/30, 스타터 파일을 복사해 넣었는데 커밋이 안되는 문제에 대해 질문, 채택, web-final-starter
+- 11/30~12/3, 기상청 응답에서 기온, 강수확률 값을 찾는 방법 질문, 응답 경로(data.response.body.items.item)와 카테고리 코드(TMP, POP, PTY, WSD), Number 변환 방법 설명과 MDN 문서 안내, 채택, imzero281/app.js
+- 11/30~12/3, Date, slice, for...of 등 모르는 문법 개념 설명과 MDN 문서 안내, imzero281/app.js
+- 12/5, common.css를 수정하지 않고 다크 모드를 적용하는 방법 질문, MDN 문서 안내, 채택, imzero281/style.css
