@@ -8,7 +8,8 @@ const CONFIG = {
     { id: "hywoo325", name: "대전 탐방" },
     { id: "chob334-cpu", name: "자리요" },
     { id: "nan041768-ui", name: "과몰입보드" },
-    { id: "sso1126", name: "ANIMOTION" }
+    { id: "sso1126", name: "ANIMOTION" },
+    { id: "binbin-ai", name: "개봉일에 어떤 사건이?" }
     // { id: "kim123", name: "원작 소설 찾기" },
   ]
 };
