@@ -15,32 +15,35 @@
 
   <main>
     <div class="pageIntro">
+      </div>
       <h1>옷씨</h1>
       <p>오늘 날씨에 맞는 옷차림을 확인해 보세요!</p>
     </div>
+    <button id="darkBtn" class="dark-btn" type="button">다크모드</button>
+    </div>
     <div class="controls">
-      <label for="region">지역</label>
-      <select id="region">
-        <option value="seoul">서울</option>
-        <option value="gyeonggi">경기</option>
-        <option value="incheon">인천</option>
-        <option value="daejeon">대전</option>
-        <option value="daegu">대구</option>
-        <option value="busan">부산</option>
-        <option value="gwangju">광주</option>
-        <option value="ulsan">울산</option>
-        <option value="jeju">제주</option>
-      </select>
+      <div class="region-box">
+        <label for="region">지역</label>
+        <select id="region">
+          <option value="seoul">서울</option>
+          <option value="gyeonggi">경기</option>
+          <option value="incheon">인천</option>
+          <option value="daejeon">대전</option>
+          <option value="daegu">대구</option>
+          <option value="busan">부산</option>
+          <option value="gwangju">광주</option>
+          <option value="ulsan">울산</option>
+          <option value="jeju">제주</option>
+        </select>
+      </div>
       <fieldset id="bodyType">
         <legend>체질</legend>
         <label><input type="radio" name="body" value="cold"> 추위 많이 탐</label>
         <label><input type="radio" name="body" value="normal" checked> 보통</label>
         <label><input type="radio" name="body" value="hot"> 더위 많이 탐</label>
       </fieldset>
-      <button id="darkBtn" type="button">🌙 다크모드</button>
-    </div>
-    <!-- 결과 칸: app.js가 API 결과를 넣습니다(상태 문구는 setState가 이 바로 위에 넣음) -->
-    <section id="result" class="result"></section>
+      <!-- 결과 칸: app.js가 API 결과를 넣습니다(상태 문구는 setState가 이 바로 위에 넣음) -->
+      <section id="result" class="result"></section>
 
   </main>
 

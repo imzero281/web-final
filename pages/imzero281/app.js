@@ -65,7 +65,7 @@ function outfitReason(min, max, rain, nowPty, type) {
   }
 
   if (rain >= 60 || nowPty > 0) {
-    reason += "비가 올 수 있으니 우산과 젖어도 괜찮은 신발을 준비해 주세요.";
+    reason += "비가 올 수 있으니 젖어도 괜찮은 신발을 신어 주세요.";
   }
 
   if (type === "cold") {
@@ -158,7 +158,7 @@ async function loadPlusOne() {
             eveningTemp = value;
           }
         }
-        if (it.category === "POP" && value > rain) {
+        if (it.category === "POP" && it.fcstTime >= nowTime && value > rain) {
           rain = value;
         }
         if (it.category === "PTY" && it.fcstTime === nowTime) {
@@ -200,6 +200,7 @@ async function loadPlusOne() {
     } else if (nowPty === 3) {
       nowRain = "<p>❄️ 지금 눈이 와요</p>";
     }
+    const reason = outfitReason(min, max, rain, nowPty, type);
     setState(result, "done", "");
     result.innerHTML = `
       <div class="weather-grid">
@@ -223,11 +224,13 @@ async function loadPlusOne() {
           </div>
           </div>
           <p class="weather-rain">🌧️ 비 올 확률 ${rain}%</p>
+          <div class="outfit-notice">
+          ${umbrella}
+          </div>
           ${nowRain}
         </div>
         <div class="weather-card outfit-main">
           <h3 class="weather-title">오늘의 옷차림 추천</h3>
-          <p class="outfit-subtitle">시간대별 추천 코디</p>
           <p class="outfit-time-info">아침 06:00 · 낮 15:00 · 저녁 20:00 기준</p>
           <div class="outfit-list">
           <div class="outfit-time">
@@ -245,14 +248,15 @@ async function loadPlusOne() {
           <div class="outfit-time">
           <span class="outfit-icon">🌙</span>
           <strong>저녁</strong>
-          <span class="outfit-temp">${noonTemp}°</span>
+          <span class="outfit-temp">${eveningTemp}°</span>
           <p>${escapeHTML(outfitAt(eveningTemp, offset))}</p>
           </div>
           </div>
-          <div class="outfit-notice">
-          ${umbrella}
-          </div>
           ${rangeNotice}
+          <div class="outfit-reason">
+          <strong>💡 이렇게 입으면 좋아요</strong>
+          <p>${escapeHTML(reason)}</p>
+          </div>
         </div>
       </div>`;
   } catch (err) {
