@@ -50,6 +50,33 @@ function outfitAt(temp, offset) {
   return recommendOutfit(temp + offset);
 }
 
+// outfitReason : 날씨와 체질에 따른 옷차림 추천 이유
+function outfitReason(min, max, rain, nowPty, type) {
+  let reason = "";
+
+  if (max - min >= 10) {
+    reason = "오늘은 일교차가 커요. 아침과 저녁에는 따뜻하게 입고, 낮에는 벗을 수 있는 겉옷을 챙겨주세요.";
+  } else if (min <= 0) {
+    reason = "기온이 낮은 날이에요. 체온을 유지할 수 있도록 따뜻한 외투와 방한용품을 챙겨주세요.";
+  } else if (max >= 25) {
+    reason = "낮 기온이 높아요. 통풍이 잘되는 가벼운 옷차림을 추천해요.";
+  } else {
+    reason = "오늘 기온에 맞춰 편안하게 입고, 외출할 때는 체감 온도도 확인해 주세요.";
+  }
+
+  if (rain >= 60 || nowPty > 0) {
+    reason += "비가 올 수 있으니 우산과 젖어도 괜찮은 신발을 준비해 주세요.";
+  }
+
+  if (type === "cold") {
+    reason += "추위를 많이 타는 체질이라면 얇은 옷을 여러 겹 겹쳐 입는 것이 좋아요.";
+  } else if (type === "hot") {
+    reason += "더위를 많이 타는 체질이라면 벗기 쉬운 가벼운 겉옷을 활용해 보세요.";
+  }
+
+  return reason;
+}
+
 // feelsLike : 기온(도), 풍속(m/s) ⇒ 체감온도(도, 반올림). 바람이 센 추운 날 식(겨울 체감온도)
 function feelsLike(temp, wind) {
   const v = wind * 3.6;   // m/s를 km/h로 바꿈
@@ -161,46 +188,81 @@ async function loadPlusOne() {
     }
     // 우산 안내(강수확률 60% 이상이면)
     let umbrella = "❌ 우산 필요 없어요";
-      if (rain >= 60 || nowPty > 0) {
-        umbrella = "☔ 우산을 챙기세요";
-      }
-      // 지금 강수 안내
-      let nowRain = "";
-      if (nowPty === 1 || nowPty === 4) {
-        nowRain = "<p>🌧️ 지금 비가 와요</p>";
-      } else if (nowPty === 2) {
-        nowRain = "<p>🌨️ 지금 비/눈이 와요</p>";
-      } else if (nowPty === 3) {
-        nowRain = "<p>❄️ 지금 눈이 와요</p>";
-      }
-      setState(result, "done", "");
-      result.innerHTML = `
+    if (rain >= 60 || nowPty > 0) {
+      umbrella = "☔ 우산을 챙기세요";
+    }
+    // 지금 강수 안내
+    let nowRain = "";
+    if (nowPty === 1 || nowPty === 4) {
+      nowRain = "<p>🌧️ 지금 비가 와요</p>";
+    } else if (nowPty === 2) {
+      nowRain = "<p>🌨️ 지금 비/눈이 와요</p>";
+    } else if (nowPty === 3) {
+      nowRain = "<p>❄️ 지금 눈이 와요</p>";
+    }
+    setState(result, "done", "");
+    result.innerHTML = `
       <div class="weather-grid">
-        <div class="weather-card">
+        <div class="weather-card weather-main">
           <p class="weather-region">${escapeHTML(region.name)} 현재</p>
+         <div class="weather-temperature">
           <p class="weather-now">${nowTemp}°C</p>
-          <p>🌡️ 최저 ${min}° / 최고 ${max}°</p>
-          <p>✨ 체감 ${feel}°C</p>
-          <p>🌧️ 비 올 확률 ${rain}%</p>
+          </div>
+          <div class="weather-details">
+          <div class="weather-detail">
+          <span> 최저 기온</span>
+          <strong> ${min}°</strong>
+          </div>
+          <div class="weather-detail">
+          <span> 최고 기온</span>
+          <strong>${max}°</strong>
+          </div>
+          <div class="weather-detail">
+          <span>체감 온도</span>
+          <strong>${feel}°C</strong>
+          </div>
+          </div>
+          <p class="weather-rain">🌧️ 비 올 확률 ${rain}%</p>
           ${nowRain}
         </div>
-        <div class="weather-card">
+        <div class="weather-card outfit-main">
           <h3 class="weather-title">오늘의 옷차림 추천</h3>
-          <p>🌅 아침 ${morningTemp}° → ${escapeHTML(outfitAt(morningTemp, offset))}</p>
-          <p>☀️ 낮 ${noonTemp}° → ${escapeHTML(outfitAt(noonTemp, offset))}</p>
-          <p>🌙 저녁 ${eveningTemp}° → ${escapeHTML(outfitAt(eveningTemp, offset))}</p>
-          <p>${umbrella}</p>
+          <p class="outfit-subtitle">시간대별 추천 코디</p>
+          <p class="outfit-time-info">아침 06:00 · 낮 15:00 · 저녁 20:00 기준</p>
+          <div class="outfit-list">
+          <div class="outfit-time">
+          <span class="outfit-icon">🌅</span>
+          <strong>아침</strong>
+          <span class="outfit-temp">${morningTemp}°</span>
+          <p>${escapeHTML(outfitAt(morningTemp, offset))}</p>
+          </div>
+          <div class="outfit-time">
+          <span class="outfit-icon">☀️</span>
+          <strong>낮</strong>
+          <span class="outfit-temp">${noonTemp}°</span>
+          <p>${escapeHTML(outfitAt(noonTemp, offset))}</p>
+          </div>
+          <div class="outfit-time">
+          <span class="outfit-icon">🌙</span>
+          <strong>저녁</strong>
+          <span class="outfit-temp">${noonTemp}°</span>
+          <p>${escapeHTML(outfitAt(eveningTemp, offset))}</p>
+          </div>
+          </div>
+          <div class="outfit-notice">
+          ${umbrella}
+          </div>
           ${rangeNotice}
         </div>
       </div>`;
-    } catch (err) {
-      setState(result, "error", "불러오지 못했습니다(" + err.message + ")");
-    }
+  } catch (err) {
+    setState(result, "error", "불러오지 못했습니다(" + err.message + ")");
   }
+}
 
 loadPlusOne();
-  document.getElementById("region").addEventListener("change", loadPlusOne);
-  document.getElementById("bodyType").addEventListener("change", loadPlusOne);
+document.getElementById("region").addEventListener("change", loadPlusOne);
+document.getElementById("bodyType").addEventListener("change", loadPlusOne);
 
 // 다크모드
 document.getElementById("darkBtn").addEventListener("click", function () {

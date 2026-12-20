@@ -9,6 +9,21 @@
   background: var(--surface);
 }*/
 
+/* 상단 제목 */
+.pageIntro {
+  margin-bottom: 20px;
+}
+
+.pageIntro h1 {
+  margin-bottom: 6px;
+}
+
+.pageIntro p {
+  margin: 0;
+  color: #777;
+  font-size: 15px;
+}
+
 /* 체질 박스: 날씨 카드와 같은 모양으로 만듦 */
 fieldset {
   margin: 12px 0;
@@ -19,7 +34,8 @@ fieldset {
 }
 
 legend {
-  float: left; /* 출처: MDN float */
+  float: left;
+  /* 출처: MDN float */
   margin: 0 12px 0 0;
   padding: 0;
   font-weight: bold;
@@ -29,14 +45,68 @@ fieldset label {
   display: inline-block;
 }
 
-.weather-card {
-  display: flex;              
+.weather-main{
+  gap:12px;
+  padding: 28px 24px 52px;
+}
+
+.weather-main .weather-region {
+  color: #52627a;
+  font-size: 19px;
+  font-weight: bold;
+  margin: 0;
+}
+
+.weather-temperature {
+  margin: 0;
+}
+
+.weather-main .weather-now {
+  margin: 0;
+  font-size: 64px;
+  color: #243b60;
+}
+
+.weather-details {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+  margin-top: 8px;
+}
+
+.weather-detail {
+  display: flex;
   flex-direction: column;
-  justify-content: center; 
-  text-align: center;
-  padding: 16px;
-  border: 2px solid var(--line);
+  gap: 8px;
+  padding: 14px 6px;
   border-radius: 12px;
+  background: #f0f6ff;
+}
+
+.weather-detail span {
+  color: #777;
+  font-size: 13px;
+}
+
+.weather-detail strong {
+  font-size: 18px;
+  color: #243b60;
+}
+
+/* 강수 확률 */
+.weather-rain {
+  margin: 8px 0 0;
+  font-weight: bold;
+}
+
+.weather-card {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  text-align: center;
+  padding: 24px;
+  border: 2px solid var(--line);
+  border-radius: 16px;
   background: var(--surface);
   word-break: keep-all; /* 출처: MDN word-break */
 }
@@ -46,9 +116,10 @@ fieldset label {
 }
 
 .weather-now {
-  margin: 4px 0 12px;
-  font-size: 48px;
+  margin: 8px 0 12px;
+  font-size: 60px;
   font-weight: bold;
+  color: #243b60;
 }
 
 .weather-grid {
@@ -58,16 +129,109 @@ fieldset label {
 }
 
 .weather-title {
-  margin: 0 0 8px;
+  margin: 0 0 16px;
   font-weight: bold;
+  font-size: 23px;
+}
+
+.weather-card p {
+  margin-top: 10px;
+  margin-bottom: 10px;
+}
+
+.outfit-card:last-child p {
+  padding: 10px 0;
+  border-bottom: 1px solid var(--line);
+}
+
+.weather-card:last-child p:last-child {
+  border-bottom: none;
+}
+
+.outfit-main {
+  gap: 5px;
+  padding: 28px 24px;
+}
+
+.outfit-main .weather-title {
+  margin: 0;
+  font-size: 25px;
+}
+
+.outfit-subtitle {
+  margin: 0;
+  color: #525252;
+  font-size: 14px;
+  line-height: 1.2;
+}
+
+.outfit-list {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+  margin-top: 12px;
+}
+
+.outfit-time {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 9px;
+  padding: 18px 8px;
+  border-radius: 14px;
+  background: #f0f6ff;
+}
+
+.outfit-icon {
+  font-size: 25px;
+}
+
+.outfit-time strong {
+  font-size: 16px;
+}
+
+.outfit-temp {
+  font-size: 22px;
+  font-weight: bold;
+  color: #344b70;
+}
+
+.outfit-time p {
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.7;
+  word-break: keep-all;
+}
+
+/* 우산 안내 */
+.outfit-notice {
+  margin-top: 8px;
+  padding: 13px;
+  border-radius: 12px;
+  background: #f0f6ff;
+  color: #344b70;
+  font-weight: bold;
+  text-align: center;
+}
+
+.outfit-time-info {
+  margin: 0;
+  color: #8893a3;
+  font-size: 13px;
+  line-height: 1.2;
 }
 
 .notice {
-  margin: 12px 0 0;
-  padding: 10px 12px;
-  border: 2px solid var(--line);
-  border-radius: 10px;
+  margin: 8px 0 0;
+  padding: 13px;
+  border: none;
+  border-radius: 12px;
+  background: #fff5e8;
+  color: #8a5a20;
+  font-size:14px;
   font-weight: bold;
+  text-align: center;
+
 }
 
 /* 다크모드 */
@@ -78,7 +242,8 @@ fieldset label {
 
 /* 메뉴 글자만 밝게 */
 .dark header a {
-  color: #f0f0f0 !important; /*출처: MDN !important*/ 
+  color: #f0f0f0 !important;
+  /*출처: MDN !important*/
 }
 
 .dark .result {
@@ -86,18 +251,62 @@ fieldset label {
   border-color: #555;
   color: #f0f0f0;
 }
+
 .dark .weather-card {
   background: #2a2a2e;
   border-color: #555;
   color: #f0f0f0;
 }
+
 .dark .notice {
-  border-color: #777;
+  color: #ffdbad;
+  background: #493c2d;
 }
 
 .dark fieldset {
   background: #2a2a2e;
   border-color: #555;
+}
+
+.dark .weather-now {
+  color: #e5efff;
+}
+
+.dark .weather-card:last-child p {
+  border-color: #555;
+}
+
+.dark .weather-detail {
+  background: #343e4e;
+}
+
+.dark .weather-detail span {
+  color: #ccc;
+}
+
+.dark .weather-detail strong {
+  color: #e5efff;
+}
+
+.dark .weather-main .weather-now {
+  color: #e5efff;
+}
+
+.dark .outfit-time {
+  background: #343e4e;
+}
+
+.dark .outfit-temp {
+  color: #e5efff;
+}
+
+.dark .outfit-notice {
+  background: #343e4e;
+  color: #e5efff;
+}
+
+.dark .outfit-time-info {
+  color: #bbb;
 }
 
 /* 지역, 체질, 다크모드를 한 줄로 */
@@ -120,6 +329,12 @@ fieldset label {
 
 @media (max-width: 835px) {
   .weather-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 600px) {
+  .outfit-list {
     grid-template-columns: 1fr;
   }
 }
