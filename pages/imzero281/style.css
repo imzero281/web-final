@@ -11,9 +11,6 @@
 
 /* 상단 제목 */
 .pageIntro {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
   margin-bottom: 20px;
 }
 
@@ -38,7 +35,6 @@ fieldset {
 
 legend {
   float: left;
-  /* 출처: MDN float */
   margin: 0 12px 0 0;
   padding: 0;
   font-weight: bold;
@@ -57,6 +53,7 @@ fieldset label {
   border: 2px solid var(--line);
   border-radius: 12px;
   background: var(--surface);
+  font-weight: bold;
 }
 
 .weather-main{
@@ -68,10 +65,6 @@ fieldset label {
   color: #52627a;
   font-size: 19px;
   font-weight: bold;
-  margin: 0;
-}
-
-.weather-temperature {
   margin: 0;
 }
 
@@ -107,7 +100,6 @@ fieldset label {
   color: #243b60;
 }
 
-/* 강수 확률 */
 .weather-rain {
   margin: 8px 0 0;
   font-weight: bold;
@@ -125,10 +117,6 @@ fieldset label {
   word-break: keep-all; /* 출처: MDN word-break */
 }
 
-.weather-region {
-  margin: 0;
-}
-
 .weather-now {
   margin: 8px 0 12px;
   font-size: 60px;
@@ -138,7 +126,7 @@ fieldset label {
 
 .weather-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  grid-template-columns: 1fr 1fr;
   gap: 12px;
 }
 
@@ -151,15 +139,6 @@ fieldset label {
 .weather-card p {
   margin-top: 10px;
   margin-bottom: 10px;
-}
-
-.outfit-card:last-child p {
-  padding: 10px 0;
-  border-bottom: 1px solid var(--line);
-}
-
-.weather-card:last-child p:last-child {
-  border-bottom: none;
 }
 
 .outfit-main {
@@ -210,7 +189,6 @@ fieldset label {
   word-break: keep-all;
 }
 
-/* 우산 안내 */
 .outfit-notice {
   margin-top: 8px;
   padding: 13px;
@@ -232,7 +210,7 @@ fieldset label {
   margin-top: 8px;
   padding: 14px;
   border-radius: 12px;
-  background: #f5f7fa;
+  background: #f0f6ff;
   text-align: left;
 }
 
@@ -248,14 +226,6 @@ fieldset label {
   word-break: keep-all;
 }
 
-.dark .outfit-reason {
-  background: #343e4e;
-}
-
-.dark .outfit-reason strong {
-  color: #e5efff;
-}
-
 .notice {
   margin: 8px 0 0;
   padding: 13px;
@@ -266,7 +236,6 @@ fieldset label {
   font-size:14px;
   font-weight: bold;
   text-align: center;
-
 }
 
 /* 다크모드 */
@@ -279,12 +248,6 @@ fieldset label {
 .dark header a {
   color: #f0f0f0 !important;
   /*출처: MDN !important*/
-}
-
-.dark .result {
-  background: #2a2a2e;
-  border-color: #555;
-  color: #f0f0f0;
 }
 
 .dark .weather-card {
@@ -300,14 +263,6 @@ fieldset label {
 
 .dark fieldset {
   background: #2a2a2e;
-  border-color: #555;
-}
-
-.dark .weather-now {
-  color: #e5efff;
-}
-
-.dark .weather-card:last-child p {
   border-color: #555;
 }
 
@@ -345,7 +300,6 @@ fieldset label {
 }
 
 .dark-btn {
-  flex-shrink: 0;   /* 창이 좁아도 버튼이 찌그러지지 않게 */
   padding: 8px 16px;
   border: 2px solid var(--line);
   border-radius: 12px;
@@ -353,6 +307,7 @@ fieldset label {
   color: inherit;
   font-size: 15px;
   cursor: pointer;
+  align-self: stretch;
 }
 
 .dark .dark-btn {
@@ -360,7 +315,6 @@ fieldset label {
   border-color: #555;
 }
 
-/* 지역, 체질, 다크모드를 한 줄로 */
 .controls {
   display: flex;
   flex-wrap: wrap;
@@ -369,7 +323,23 @@ fieldset label {
   margin: 12px 0;
 }
 
-/* 체질 박스가 남는 칸을 채움 */
+.dark .outfit-reason {
+  background: #343e4e;
+}
+
+.dark .outfit-reason strong {
+  color: #e5efff;
+}
+
+.dark .region-box{
+  background: #2a2a2e;
+  border-color: #555;
+}
+
+.dark .weather-main .weather-region {
+  color: #ccc;
+}
+
 .controls fieldset {
   margin: 0;
 }

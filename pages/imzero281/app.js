@@ -65,13 +65,13 @@ function outfitReason(min, max, rain, nowPty, type) {
   }
 
   if (rain >= 60 || nowPty > 0) {
-    reason += "비가 올 수 있으니 젖어도 괜찮은 신발을 신어 주세요.";
+    reason += " 비가 올 수 있으니 젖어도 괜찮은 신발을 신어 주세요.";
   }
 
   if (type === "cold") {
-    reason += "추위를 많이 타는 체질이라면 얇은 옷을 여러 겹 겹쳐 입는 것이 좋아요.";
+    reason += " 추위를 많이 타는 체질이라면 얇은 옷을 여러 겹 겹쳐 입는 것이 좋아요.";
   } else if (type === "hot") {
-    reason += "더위를 많이 타는 체질이라면 벗기 쉬운 가벼운 겉옷을 활용해 보세요.";
+    reason += " 더위를 많이 타는 체질이라면 벗기 쉬운 가벼운 겉옷을 활용해 보세요.";
   }
 
   return reason;
