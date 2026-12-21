@@ -50,7 +50,7 @@ function outfitAt(temp, offset) {
   return recommendOutfit(temp + offset);
 }
 
-// outfitReason : 날씨와 체질에 따른 옷차림 추천 이유
+// outfitReason : 날씨와 체질에 따른 옷차림 추천 이유 (사용자 의견 반영)
 function outfitReason(min, max, rain, nowPty, type) {
   let reason = "";
 
@@ -173,6 +173,7 @@ async function loadPlusOne() {
       setState(result, "empty", "오늘 예보를 찾지 못했습니다.");
       return;
     }
+     
     // 체질에 따른 기온 보정값
     const type = document.querySelector('input[name="body"]:checked').value;
     const offset = getOffset(type);
@@ -186,11 +187,13 @@ async function loadPlusOne() {
     if (range >= 10) {
       rangeNotice = '<p class="notice">일교차 ' + range + '도! 입고 벗기 쉬운 겉옷을 챙기세요</p>';
     }
+     
     // 우산 안내(강수확률 60% 이상이면)
     let umbrella = "❌ 우산 필요 없어요";
     if (rain >= 60 || nowPty > 0) {
       umbrella = "☔ 우산을 챙기세요";
     }
+     
     // 지금 강수 안내
     let nowRain = "";
     if (nowPty === 1 || nowPty === 4) {
